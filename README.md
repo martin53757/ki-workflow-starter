@@ -31,3 +31,16 @@ Dieses Repository dient als Basis-Blueprint für neue Python-Projekte, die für 
 2. `./run_ci.sh` ausführen und alle Fehler beheben.
 3. Commit-Message von der KI vorschlagen lassen (basierend auf den Regeln in `agents.md`).
 4. Commit erst nach erfolgreichem CI-Lauf und Freigabe ausführen.
+
+## Abhängigkeiten verwalten (pip-tools)
+Dieses Projekt nutzt `pip-tools`, um Abhängigkeiten sauber zu trennen.
+1. Änderungen in `requirements.in` oder `dev-requirements.in` vornehmen.
+2. Dateien kompilieren:
+   ```bash
+   pip-compile requirements.in
+   pip-compile dev-requirements.in
+   ```
+3. Installieren:
+   ```bash
+   pip install -r dev-requirements.txt
+   ```
